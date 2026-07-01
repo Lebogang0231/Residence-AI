@@ -110,14 +110,13 @@ function ChatWindow({ threadId, onTitle }: { threadId: string; onTitle: () => vo
 
   useEffect(() => { inputRef.current?.focus(); }, [threadId, status]);
 
-  const submit = async (e: React.FormEvent) => {
+  const submit = async (_msg: unknown, e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const text = input.trim();
     if (!text || status === "submitted" || status === "streaming") return;
     setInput("");
     const userMsg = { role: "user" as const, parts: [{ type: "text" as const, text }] };
     await sendMessage(userMsg);
-    // Persist user message + set title if first
     await supabase.from("chat_messages").insert({
       conversation_id: threadId, user_id: user.id, role: "user", content: { ...userMsg, id: crypto.randomUUID() } as any,
     });
