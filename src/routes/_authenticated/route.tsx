@@ -108,6 +108,11 @@ function AuthedLayout() {
               </div>
             </div>
             <div className="flex items-center gap-1">
+              {user.id === "guest" && (
+                <Button variant="outline" size="sm" asChild>
+                  <Link to="/auth">Sign in</Link>
+                </Button>
+              )}
               <Button variant="ghost" size="icon" aria-label="Notifications"><Bell className="h-4 w-4" /></Button>
               <Button variant="ghost" size="icon" onClick={toggle} aria-label="Toggle theme">
                 {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
